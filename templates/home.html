@@ -14,58 +14,306 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     
     <style>
-        .form-control{
-        padding: 1.375rem .75rem !important;
-    }
+        body {
+            background: #f5f5f5;
+        }
+
+        .navbar-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: 600;
+            font-size: 1.5rem;
+        }
+
+        .user-info {
+            color: white;
+            font-weight: 500;
+            margin-right: 1rem;
+        }
+
+        .btn-logout {
+            background: white;
+            color: #667eea;
+            border: none;
+            font-weight: 600;
+            border-radius: 5px;
+            padding: 0.5rem 1rem;
+            transition: transform 0.2s;
+        }
+
+        .btn-logout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-control {
+            padding: 0.75rem !important;
+            border-radius: 5px;
+        }
+
+        .page-title {
+            text-align: center;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .date-info {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .task-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        .tasks-container {
+            max-height: 500px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+        }
+
+        .card {
+            border: none;
+            border-left: 4px solid #667eea;
+            margin-bottom: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-body {
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .task-text {
+            flex: 1;
+            font-weight: 500;
+            color: #333;
+            word-break: break-word;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .task-actions a {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-success {
+            background: #27ae60 !important;
+            border: none;
+        }
+
+        .btn-danger {
+            background: #e74c3c !important;
+            border: none;
+        }
+
+        .btn-primary {
+            background: #3498db !important;
+            border: none;
+        }
+
+        .add-task-form {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .add-task-form h5 {
+            color: white;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .form-group input {
+            flex: 1;
+        }
+
+        .btn-add {
+            background: white;
+            color: #667eea;
+            border: none;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .alert {
+            margin-bottom: 1rem;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h3 class="pt-5 text-center">Django ToDo App</h3>
-        <div class="row">
-            <h4>My Day</h4>
-            <p class="text-muted">{% now "jS F Y" %}</p>
-            <div class="col-md-7 col-lg-7" style="height: 450px; overflow: scroll;">
-                <!-- List of all the tasks for the day -->
-                 {% for task in tasks%}
-                <div class="card m-1">
-                    <div class="card-body">
-                        {{task.task}} 
-                        <span style="position: relative; float: right;">
-                            <a href="{% url 'mark_as_done' task.pk %}" class="btn btn-success"><i class="fa fa-check"></i> Mark as Done</a>
-                            <a href="{% url 'delete' task.pk %}" class="btn btn-danger"><i class="fa fa-trash"></i></a>
-                            <a href="{% url 'edit_task' task.pk %}"class="btn btn-primary"><i class="fa fa-pencil"></i></a>
-                        </span>
-                    </div>
-                </div>
-                 {% endfor %}
+    <!-- Navigation Bar -->
+    <nav class="navbar-custom">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <div class="navbar-brand">
+                <i class="fa fa-tasks"></i> Django ToDo App
             </div>
-            <div class="col-md-5 col-lg-5">
-                <h5>Completed Tasks</h5>
-                <!-- List of all the tasks that have completed -->
-                 {% for task in completed_tasks %}
-                <div class="card m-1">
-                    <div class="card-body">
-                      {{ task.task }}
-                        <span style="position: relative; float: right;">
-                            <a href="{% url 'mark_as_undone' task.pk %}" class="btn btn-danger"><i class="fa fa-times"></i> Mark as UnDone</a>
+            <div class="d-flex align-items-center">
+                {% if user.is_authenticated %}
+                    <div class="user-info">
+                        <i class="fa fa-user-circle"></i> 
+                        Welcome, <strong>{{ user.first_name|default:user.username }}</strong>
                     </div>
-                </div>
-                {% endfor %}
+                    <a href="{% url 'logout' %}" class="btn btn-logout">Logout</a>
+                {% endif %}
             </div>
         </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    <i class="fa fa-info-circle"></i> {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <h1 class="page-title">My Tasks</h1>
+        <p class="date-info"><i class="fa fa-calendar"></i> {% now "l, jS F Y" %}</p>
+
         <div class="row">
-            <div class="col-md-6 col-lg-6 p-0" style="position: absolute; bottom: 50px;">
-                <!-- To Do Form -->
-                <form action="{% url 'addTask' %}" method="post" >
-                    {%  csrf_token %}
-                    <div class="form-group">
-                        <span style="display: flex;">
-                            <input type="text" name="task" class="form-control" placeholder="Add a task">
-                            <button type="submit" class="btn btn-primary" style="width: 200px;"><i class="fa fa-plus"></i> Add</button>
-                        </span>
+            <!-- Pending Tasks -->
+            <div class="col-md-7">
+                <div class="task-section">
+                    <h5 class="section-title"><i class="fa fa-list"></i> Pending Tasks ({{ tasks.count }})</h5>
+                    <div class="tasks-container">
+                        {% if tasks %}
+                            {% for task in tasks %}
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="task-text">{{ task.task }}</div>
+                                        <div class="task-actions">
+                                            <a href="{% url 'mark_as_done' task.pk %}" class="btn btn-success btn-sm">
+                                                <i class="fa fa-check"></i> Done
+                                            </a>
+                                            <a href="{% url 'edit_task' task.pk %}" class="btn btn-primary btn-sm">
+                                                <i class="fa fa-pencil"></i> Edit
+                                            </a>
+                                            <a href="{% url 'delete' task.pk %}" class="btn btn-danger btn-sm">
+                                                <i class="fa fa-trash"></i> Delete
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="empty-state">
+                                <i class="fa fa-check-circle"></i>
+                                <p>No pending tasks! You're all caught up.</p>
+                            </div>
+                        {% endif %}
                     </div>
-                </form>
+                </div>
+
+                <!-- Add Task Form -->
+                <div class="add-task-form">
+                    <h5><i class="fa fa-plus-circle"></i> Add a New Task</h5>
+                    <form method="POST" action="{% url 'addTask' %}">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            {{ form.task }}
+                            <button type="submit" class="btn btn-add">
+                                <i class="fa fa-plus"></i> Add Task
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Completed Tasks -->
+            <div class="col-md-5">
+                <div class="task-section">
+                    <h5 class="section-title"><i class="fa fa-check-square"></i> Completed Tasks ({{ completed_tasks.count }})</h5>
+                    <div class="tasks-container">
+                        {% if completed_tasks %}
+                            {% for task in completed_tasks %}
+                                <div class="card" style="border-left-color: #27ae60;">
+                                    <div class="card-body">
+                                        <div class="task-text" style="text-decoration: line-through; color: #999;">{{ task.task }}</div>
+                                        <div class="task-actions">
+                                            <a href="{% url 'mark_as_undone' task.pk %}" class="btn btn-warning btn-sm">
+                                                <i class="fa fa-undo"></i> Undo
+                                            </a>
+                                            <a href="{% url 'delete' task.pk %}" class="btn btn-danger btn-sm">
+                                                <i class="fa fa-trash"></i> Delete
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="empty-state">
+                                <i class="fa fa-inbox"></i>
+                                <p>No completed tasks yet. Start by marking tasks as done!</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
             </div>
         </div>
     </div>
